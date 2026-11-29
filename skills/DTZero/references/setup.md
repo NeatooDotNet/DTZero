@@ -35,7 +35,7 @@ app.MapFallbackToFile("index.html");
 
 await app.RunAsync();
 ```
-<sup><a href='/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `AddDesignServer()` is the example's own composition method. Its DTZero registration is:
@@ -45,7 +45,7 @@ await app.RunAsync();
 ```cs
 services.AddDTZeroAspNetCore(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L74-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-server-setup' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L74-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-server-setup' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `AddDTZeroAspNetCore` registers in `DTZeroFactory.Server` mode; `UseDTZero()` maps the one endpoint every factory call goes through. The server's other registrations, the services its `[Service]` parameters take, are in [service-injection.md](service-injection.md#registration-on-each-tier).
@@ -67,7 +67,7 @@ builder.Services.AddKeyedScoped(
     DTZeroServices.HttpClientKey,
     (sp, key) => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Program.cs#L65-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-client-program' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Program.cs#L65-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-client-program' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The client also registers the services code running on it resolves, and nothing server-only:
@@ -77,7 +77,7 @@ The client also registers the services code running on it resolves, and nothing 
 ```cs
 builder.Services.AddScoped<ITextScorer, TextScorer>();
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Program.cs#L84-L86' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-client-services' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Program.cs#L84-L86' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-client-services' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Factory modes
@@ -94,7 +94,7 @@ services.AddDTZero(DTZeroFactory.Logical, typeof(IOrder).Assembly);
 services.AddSingleton<IOrderDbContext, InMemoryOrderDbContext>();
 services.RegisterMatchingName(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/LogicalModeTests.cs#L28-L35' title='Snippet source file'>snippet source</a> | <a href='#snippet-modes-logical-config' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/LogicalModeTests.cs#L28-L35' title='Snippet source file'>snippet source</a> | <a href='#snippet-modes-logical-config' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 In Logical mode, register whatever the `[Service]` parameters need; `IOrderDbContext` is the example's in-memory order store.
@@ -109,7 +109,7 @@ A page injects the generated factories:
 @inject IOrderFactory OrderFactory
 @inject IOrderLineFactory LineFactory
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Pages/Home.razor#L17-L20' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-blazor-inject' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Pages/Home.razor#L17-L20' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-blazor-inject' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 It creates locally, fetches across the wire, builds a child on the client, and reassigns what `Save` returns:
@@ -175,7 +175,7 @@ private async Task SaveOrder()
     }
 }
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Pages/Home.razor#L179-L237' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-blazor-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Pages/Home.razor#L179-L237' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-blazor-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A static command is an injected delegate, called like a method:
@@ -186,7 +186,7 @@ A static command is an injected delegate, called like a method:
 [Inject]
 private ExampleCommands.SendNotification SendNotification { get; set; } = default!;
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Pages/Home.razor#L170-L173' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-command-inject' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Pages/Home.razor#L170-L173' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-command-inject' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: skill-command-call -->
@@ -206,7 +206,7 @@ private async Task ExecuteCommand()
     }
 }
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Pages/Home.razor#L333-L347' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-command-call' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Pages/Home.razor#L333-L347' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-command-call' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Generated code

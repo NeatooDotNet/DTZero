@@ -120,7 +120,7 @@ public record ShippingAddress(string Street, string City, string PostalCode);
 /// </summary>
 public record OrderShippedEvent(Guid OrderId, ShippingAddress Address) : FactoryEventBase;
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L164-L174' title='Snippet source file'>snippet source</a> | <a href='#snippet-trimming-event-nested-record' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L164-L174' title='Snippet source file'>snippet source</a> | <a href='#snippet-trimming-event-nested-record' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **What the walk does not reach,** and so needs explicit preservation:
@@ -155,7 +155,7 @@ Put the same annotation on the wrapper's `T`, or close the generic at the bounda
 public bool IsNew { get; set; } = true;
 public bool IsDeleted { get; set; }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Nothing else is needed. A `partial`, non-nested class whose constructors take no services gets a generated ordinal converter, whose reads and writes keep the accessors. Any other class factory - a constructor that takes services, no `partial`, nested - gets `DtoConstructorRegistry.PreserveProperties<T>()` from its registrar, which keeps its public properties and fields and nothing else, so its `[Remote]` bodies still trim. A private setter does not work: the ordinal format skips a property whose setter the converter cannot call, trimmed or not.

@@ -10,7 +10,7 @@ Use for a command: a call that returns and is done, with nothing or a simple res
 [Factory]
 public static partial class OrderCommands
 ```
-<sup><a href='/src/Design/Design.Domain/Services/OrderCommands.cs#L47-L50' title='Snippet source file'>snippet source</a> | <a href='#snippet-ordercommands-declaration' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/OrderCommands.cs#L47-L50' title='Snippet source file'>snippet source</a> | <a href='#snippet-ordercommands-declaration' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A command that changes an aggregate fetches it through its factory, calls its verb, and saves through the root factory; it never writes the row. A missing order and an order that is not a draft are results the caller reads:
@@ -35,7 +35,7 @@ private static async Task<SubmitOutcome> _SubmitOrder(
     return SubmitOutcome.Submitted;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/OrderCommands.cs#L60-L77' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/OrderCommands.cs#L60-L77' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A command with no result returns `Task`. The await confirms the server ran it, and a server exception rethrows there; a missing target is an exception:
@@ -55,7 +55,7 @@ private static async Task _CancelOrder(int orderId, [Service] IOrderFactory orde
     await orderFactory.Save(order);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/OrderCommands.cs#L82-L94' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute-command' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/OrderCommands.cs#L82-L94' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute-command' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Generates** the delegate types `OrderCommands.SubmitOrder(int orderId, CancellationToken cancellationToken = default)` returning `Task<SubmitOutcome>`, and `OrderCommands.CancelOrder(int orderId, CancellationToken cancellationToken = default)` returning `Task`, each registered in DI. The `[Service]` parameters are the server's and do not appear on the delegate.
@@ -70,7 +70,7 @@ The caller injects the delegate and calls it like a method:
 [Inject]
 private ExampleCommands.SendNotification SendNotification { get; set; } = default!;
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Pages/Home.razor#L170-L173' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-command-inject' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Pages/Home.razor#L170-L173' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-command-inject' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: skill-command-call -->
@@ -90,7 +90,7 @@ private async Task ExecuteCommand()
     }
 }
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Pages/Home.razor#L333-L347' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-command-call' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Pages/Home.razor#L333-L347' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-command-call' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## `[Execute]` obeys `[Remote]`
@@ -106,7 +106,7 @@ private static Task<int> _ScoreText(string text, [Service] ITextScorer scorer)
     return Task.FromResult(scorer.Score(text));
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L507-L513' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-execute-local' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L507-L513' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-execute-local' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A bare command's `[Service]` dependencies must be registered on the tier that calls it. The client registers the scorer the bare command needs, and nothing server-only:
@@ -116,7 +116,7 @@ A bare command's `[Service]` dependencies must be registered on the tier that ca
 ```cs
 builder.Services.AddScoped<ITextScorer, TextScorer>();
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Program.cs#L84-L86' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-client-services' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Program.cs#L84-L86' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-client-services' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A bare command that took a server-only service compiles, then fails on the client when it is called.

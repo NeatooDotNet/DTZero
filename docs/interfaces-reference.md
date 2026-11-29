@@ -5,7 +5,7 @@ nav_order: 11
 
 # Interfaces Reference
 
-The interfaces DTZero defines: what each one's members are, who implements it, and which page covers it in full. The code comes from DTZero's compiled example set, `src/Design`.
+The interfaces DTZero defines: what each one's members are, who implements it, and which page covers it in full. The code comes from DTZero's compiled example set, [`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design).
 
 Most applications implement one of these, `IFactorySaveMeta`, and `IFactoryEventRelay` if the client listens for events. Leave the lifecycle hooks out unless the same lines would otherwise surround every operation on a type. The generator or the library implements the rest.
 
@@ -38,7 +38,7 @@ public Task FactoryStartAsync(FactoryOperation factoryOperation)
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L110-L119' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-onstart' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L110-L119' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-onstart' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `Order` clears `IsNew` in an async complete hook after an Insert:
@@ -56,7 +56,7 @@ public Task FactoryCompleteAsync(FactoryOperation factoryOperation)
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L185-L195' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-oncomplete' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L185-L195' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-oncomplete' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### When Each Hook Runs
@@ -81,7 +81,7 @@ Two read-only members, `bool IsNew` and `bool IsDeleted`, which the generated `S
 public bool IsNew { get; set; } = true;
 public bool IsDeleted { get; set; }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 See [Save Operation](save-operation.md) for the routing table and every outcome.
@@ -110,7 +110,7 @@ order = (await orderFactory.Save(order))!;      // stored: Update
 order.MarkDeleted();
 order = (await orderFactory.Save(order))!;      // IsDeleted: Delete
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/SaveTests.cs#L31-L41' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/SaveTests.cs#L31-L41' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Authorization

@@ -153,7 +153,7 @@ internal partial class OrderCheckout : IOrderCheckout
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Contexts/OrderCheckout.cs#L63-L125' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-context-checkout' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Contexts/OrderCheckout.cs#L63-L125' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-context-checkout' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### Create or fetch
@@ -172,7 +172,7 @@ public static async Task<IOrder> OpenDraft(
         ?? factory.Create(customerName);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L364-L373' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-class-execute' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L364-L373' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-class-execute' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: skill-order-fetchdraft -->
@@ -192,7 +192,7 @@ internal async Task<bool> FetchDraft(
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L327-L341' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-order-fetchdraft' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L327-L341' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-order-fetchdraft' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### One class, a child and a root
@@ -258,7 +258,7 @@ internal async Task<bool> Fetch(Guid id, [Service] IOrderDbContext db)
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Entities/OrderLine.cs#L145-L205' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-orderline-root-and-child' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Entities/OrderLine.cs#L145-L205' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-orderline-root-and-child' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### `[Execute]` obeys `[Remote]`
@@ -275,7 +275,7 @@ public static async Task<ClassExecuteDemo> RunCommand(
     return factory.Create(service.GenerateId(), $"Executed: {input}");
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/ClassFactoryWithExecute.cs#L119-L126' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-execute-remote' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/ClassFactoryWithExecute.cs#L119-L126' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-execute-remote' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: skill-execute-local -->
@@ -288,7 +288,7 @@ public static Task<ClassExecuteDemo> ScoreLocally(
     return Task.FromResult(factory.Create(scorer.Score(input), $"Scored: {input}"));
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/ClassFactoryWithExecute.cs#L154-L161' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-execute-local' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/ClassFactoryWithExecute.cs#L154-L161' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-execute-local' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: skill-execute-internal -->
@@ -301,7 +301,7 @@ internal static Task<ClassExecuteDemo> ArchiveOnServer(
     return Task.FromResult(factory.Create(service.GenerateId(), $"Archived: {input}"));
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/ClassFactoryWithExecute.cs#L191-L198' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-execute-internal' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/ClassFactoryWithExecute.cs#L191-L198' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-execute-internal' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A static command follows the same rule; [static-factory.md](references/static-factory.md) has both.
@@ -358,7 +358,7 @@ internal partial class OrderSummary : IOrderSummary
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/ReadModels/OrderSummary.cs#L63-L110' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-readmodel' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/ReadModels/OrderSummary.cs#L63-L110' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-readmodel' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### Visibility decides the guard and the trimming

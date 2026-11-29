@@ -1,6 +1,6 @@
 # Getting Started
 
-In [Why DTZero](the-problem.md) you saw the argument: write your domain model once, load it on both tiers, and let DTZero carry its objects and operations across the seam without DTOs or controllers. This guide makes it real: an `Order` aggregate, the one in DTZero's compiled example set (`src/Design`), built on the client and loaded and saved on the server.
+In [Why DTZero](the-problem.md) you saw the argument: write your domain model once, load it on both tiers, and let DTZero carry its objects and operations across the seam without DTOs or controllers. This guide makes it real: an `Order` aggregate, the one in DTZero's compiled example set ([`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design)), built on the client and loaded and saved on the server.
 
 ## Prerequisites
 
@@ -51,7 +51,7 @@ The server registers DTZero with the assembly that holds your factories:
 ```cs
 services.AddDTZeroAspNetCore(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L74-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-server-setup' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L74-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-server-setup' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 That call sits in one method, `AddDesignServer()`, beside the server-only services your factory methods take as `[Service]` parameters (here the order store, `IOrderDbContext`). The server's `Program` calls it, adds the endpoint, and hosts the Blazor WASM client:
@@ -85,7 +85,7 @@ app.MapFallbackToFile("index.html");
 
 await app.RunAsync();
 ```
-<sup><a href='/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `AddDTZeroAspNetCore()` registers factories, serialization, and server-side handlers. `UseDTZero()` adds the `/api/dtzero` endpoint — the single entry point for all remote factory calls. `UseBlazorFrameworkFiles()` and `MapFallbackToFile()` enable hosted Blazor WASM — the server serves the client application. `UseAuthentication()` and `UseAuthorization()` sign the caller in before the endpoint runs; your application registers its scheme ([Authorization](authorization.md#configure-the-server)).
@@ -105,7 +105,7 @@ builder.Services.AddKeyedScoped(
     DTZeroServices.HttpClientKey,
     (sp, key) => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Program.cs#L65-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-client-program' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Program.cs#L65-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-client-program' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `DTZeroFactory.Remote` tells DTZero this is the client side: calls to a `[Remote]` operation are serialized and sent to the server through the keyed HttpClient. Any other call runs on the tier that makes it, which here is the client. `[Remote]` marks where a call crosses, not where code lives: the same operation called on the server runs there, and an `internal` operation without `[Remote]` is server-only.
@@ -132,7 +132,7 @@ public interface IOrder : IFactorySaveMeta
     void MarkDeleted();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L37-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-order-interface' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L37-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-order-interface' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The operations live on the domain object itself. Each attribute names the operation; `[Service]` parameters are injected on the tier that runs the method, so the order store (`IOrderDbContext`) is a server service the client never sees. No DTOs, no controllers:
@@ -214,7 +214,7 @@ internal async Task Delete([Service] IOrderDbContext db)
     await db.SaveChangesAsync();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L234-L318' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-domain-model' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L234-L318' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-domain-model' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Quick reference:
@@ -241,7 +241,7 @@ order.AddLine(lineFactory.Create("Widget C", 12.50m, 2));
 // Save sends the whole order; keep what it returns.
 order = await orderFactory.Save(order);
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/OrderUsageTests.cs#L31-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-client-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/OrderUsageTests.cs#L31-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-client-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## What Just Happened?

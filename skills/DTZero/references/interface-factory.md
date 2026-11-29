@@ -40,7 +40,7 @@ public interface IProductCatalog
     Task<ProductDetails?> GetDetailsAsync(string sku);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L228-L259' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-contract' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L228-L259' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-contract' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The methods return a class (`ProductListing`) and a record (`ProductDetails`), plain types with no `[Factory]`, serialized as the call's result.
@@ -86,7 +86,7 @@ public class ProductCatalog : IProductCatalog
         new() { Sku = product.Sku, Name = product.Name, UnitPrice = product.UnitPrice };
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L291-L325' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-implementation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L291-L325' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-implementation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Registration
@@ -110,7 +110,7 @@ services.AddScoped<ITenantTokenService>(sp => sp.GetRequiredService<TenantTokenS
 
 services.RegisterMatchingName(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L198-L212' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-service-registration' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L198-L212' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-service-registration' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## The call
@@ -124,7 +124,7 @@ var catalog = client.GetRequiredService<IProductCatalog>();
 // Act - call goes through proxy to server
 var result = await catalog.SearchAsync("Widget");
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/InterfaceFactoryTests.cs#L46-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/InterfaceFactoryTests.cs#L46-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Generates** `IProductCatalogFactory`, which extends `IProductCatalog`, and its implementation; a delegate type per method, which the server's endpoint invokes; and registrations for each mode. In Remote mode both interfaces resolve to the proxy; in Server mode the delegates call the registered implementation; in Logical mode `IProductCatalog` resolves to the implementation directly.
@@ -205,7 +205,7 @@ public interface ICustomerDirectoryAuth
     string? CheckReadAccess();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/CustomerDirectory.cs#L121-L178' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-interface-factory-auth-authclass' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/CustomerDirectory.cs#L121-L178' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-interface-factory-auth-authclass' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: skill-interface-factory-auth-factory -->
@@ -236,7 +236,7 @@ public interface ICustomerDirectory
     Task<IReadOnlyList<CustomerContact>> ListContacts(Guid customerId);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/CustomerDirectory.cs#L260-L287' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-interface-factory-auth-factory' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/CustomerDirectory.cs#L260-L287' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-interface-factory-auth-factory' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The implementation, `CustomerDirectory`, is a plain class. The generator registers the auth class (`TryAddTransient<ICustomerDirectoryAuth, CustomerDirectoryAuth>`); register the implementation on the server only.
