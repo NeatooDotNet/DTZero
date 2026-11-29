@@ -36,7 +36,7 @@ public abstract class Payment : IPayment
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Payments/Payment.cs#L34-L63' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-hierarchy-base' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Payments/Payment.cs#L34-L63' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-hierarchy-base' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## The concrete types
@@ -98,7 +98,7 @@ internal partial class InvoicePayment : Payment, IInvoicePayment
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Payments/Payment.cs#L65-L119' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-hierarchy-leaves' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Payments/Payment.cs#L65-L119' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-hierarchy-leaves' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## How `[Factory]` and the operations follow inheritance
@@ -147,7 +147,7 @@ public class PaymentLookup(
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Payments/Payment.cs#L121-L151' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-hierarchy-lookup' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Payments/Payment.cs#L121-L151' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-hierarchy-lookup' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The service returns `IPayment`. Each concrete payment crosses the wire as its own type, base properties included, so the client receives the `ICardPayment` or `IInvoicePayment` the server chose. On the server, the service's calls to the concrete factories' `[Remote]` `Fetch` run locally, with no second round trip.

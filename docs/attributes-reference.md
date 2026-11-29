@@ -1,6 +1,8 @@
 # Attributes Reference
 
-Every DTZero attribute: what it marks, and what the generator does with it. The code comes from DTZero's compiled example set, `src/Design`.
+Every DTZero attribute: what it marks, and what the generator does with it. The code comes from DTZero's compiled example set, [`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design).
+
+For why each attribute exists and what you would write without it, see [DDD Concepts in DTZero](ddd-concepts.md#each-component-and-what-it-replaces). For which to use when, and when to leave one out, see the [Decision Guide](decision-guide.md) and the page each section links to.
 
 ## Quick Lookup
 
@@ -36,7 +38,7 @@ Marks a class or interface for generation: the generator emits `I{TypeName}Facto
 [Factory]
 internal partial class CustomerPreferences : ICustomerPreferences, IFactoryOnStartAsync
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L52-L55' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factory' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L52-L55' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factory' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The class is `internal` and `partial`, behind its public interface, so the factory is typed on `ICustomerPreferences`.
@@ -50,7 +52,7 @@ On an interface, `[Factory]` generates a remote proxy. Every method is a call to
 [AuthorizeFactory<ICustomerDirectoryAuth>]
 public interface ICustomerDirectory
 ```
-<sup><a href='/src/Design/Design.Domain/Services/CustomerDirectory.cs#L261-L265' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factory-interface' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/CustomerDirectory.cs#L261-L265' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factory-interface' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 See [Interface Factory](interface-factory.md).
@@ -84,7 +86,7 @@ public void Create(
     IsNew = true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L235-L249' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-method' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L235-L249' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-method' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 On a constructor, the factory calls the constructor. That constructor also runs on every Fetch and every deserialization, so keep it to defaults:
@@ -98,7 +100,7 @@ public CustomerPreferences()
     DeliveryWindow = "Any";
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L57-L63' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-constructor' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L57-L63' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-constructor' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A root's Create is local; it is `[Remote]` only when creating needs the server. See [Factory Operations — Create](factory-operations.md#create-operation).
@@ -129,7 +131,7 @@ internal async Task<bool> Fetch(
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L251-L268' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-fetch-instance' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L251-L268' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-fetch-instance' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Auth flags:** `Fetch | Read`.
@@ -157,7 +159,7 @@ internal async Task Insert(
     Id = row.Id;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L270-L286' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L270-L286' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 One method can carry more than one of them. `CustomerPreferences` has a single `[Insert, Update]`, saved through `SaveUpsert`:
@@ -172,7 +174,7 @@ internal async Task Upsert([Service] ICustomerPreferencesStore store)
     IsNew = false;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L93-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert-update' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L93-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert-update' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 See [Save Operation](save-operation.md).
@@ -207,7 +209,7 @@ private static async Task<SubmitOutcome> _SubmitOrder(
     return SubmitOutcome.Submitted;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/OrderCommands.cs#L60-L77' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/OrderCommands.cs#L60-L77' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Like every operation, `[Execute]` obeys `[Remote]`. Without it the command runs on whichever tier resolves it, with that tier's services, unless its authorization sends it to the server (below):
@@ -221,7 +223,7 @@ private static Task<int> _ScoreText(string text, [Service] ITextScorer scorer)
     return Task.FromResult(scorer.Score(text));
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L507-L513' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-execute-local' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L507-L513' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-execute-local' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Where it runs:**
@@ -259,7 +261,7 @@ public static partial class OrderNotifyHandlers
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L92-L106' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factoryeventhandler' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L92-L106' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factoryeventhandler' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 An optional `DispatchPhase` argument says when the handler runs:
@@ -297,7 +299,7 @@ Registrations are wrapped in `DTZeroRuntime.IsServerRuntime`, so a trimmed clien
 ```cs
 public record OrderPlacedEvent(int OrderId, string CustomerEmail) : FactoryEventBase;
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L52-L54' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factoryevent' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L52-L54' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factoryevent' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Do not apply `[FactoryEvent]` yourself. On a type that does not derive from `FactoryEventBase` it has no effect.
@@ -337,7 +339,7 @@ internal async Task<bool> Fetch(
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/ReadModels/OrderSummary.cs#L88-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-cancellation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/ReadModels/OrderSummary.cs#L88-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-cancellation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 See [Service Injection](service-injection.md) for method and constructor injection.
@@ -355,7 +357,7 @@ Applies an authorization interface to a class or interface factory. `T`'s method
 [AuthorizeFactory<IAuthorizedOrderAuth>]
 internal partial class AuthorizedOrder : IAuthorizedOrder, IFactorySaveMeta, IFactoryOnCompleteAsync
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/AuthorizedOrder.cs#L99-L103' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-apply' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/AuthorizedOrder.cs#L99-L103' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-apply' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### [AuthorizeFactory]
@@ -397,7 +399,7 @@ public interface IAuthorizedOrderAuth
     bool CanDelete();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/AuthorizedOrderAuth.cs#L68-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-interface' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/AuthorizedOrderAuth.cs#L68-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-interface' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 See [Authorization](authorization.md) for the flags and what each refusal does.
@@ -417,7 +419,7 @@ internal Task Update()
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/SecureOrder.cs#L158-L166' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-multiple' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/SecureOrder.cs#L158-L166' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-multiple' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Inherited:** No. **Multiple:** Yes.

@@ -10,7 +10,7 @@ Use for an aggregate the client creates, loads, edits and saves. `[Factory]` goe
 [Factory]
 internal partial class Order : IOrder, IFactorySaveMeta, IFactoryOnStartAsync, IFactoryOnCompleteAsync
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L80-L83' title='Snippet source file'>snippet source</a> | <a href='#snippet-order-class-declaration' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L80-L83' title='Snippet source file'>snippet source</a> | <a href='#snippet-order-class-declaration' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: readme-domain-model -->
@@ -90,7 +90,7 @@ internal async Task Delete([Service] IOrderDbContext db)
     await db.SaveChangesAsync();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L234-L318' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-domain-model' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L234-L318' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-domain-model' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `Create` is local: building a new order needs nothing only the server has, so the client calls it with no round trip, and its `[Service]` parameter resolves on the client. It is `[Remote, Create]` only when creation needs the server - tenant defaults, a sequence, an authorization check that needs server services. `Fetch`, `Insert`, `Update` and `Delete` are `[Remote] internal`: the client's call crosses to the server, where the persistence services are.
@@ -105,7 +105,7 @@ internal async Task Delete([Service] IOrderDbContext db)
 public bool IsNew { get; set; } = true;
 public bool IsDeleted { get; set; }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 | `IsNew` | `IsDeleted` | `Save` calls |
@@ -132,12 +132,12 @@ order = (await orderFactory.Save(order))!;      // stored: Update
 order.MarkDeleted();
 order = (await orderFactory.Save(order))!;      // IsDeleted: Delete
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/SaveTests.cs#L31-L41' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/SaveTests.cs#L31-L41' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 On a factory with `[AuthorizeFactory<T>]`, a new-and-deleted object and a `bool` write that returns `false` both surface as `NotAuthorizedException` today ([#11](https://github.com/NeatooDotNet/DTZero/issues/11)).
 
-## The list cascade
+## The list saves each child
 
 The root's `Insert` and `Update` above make the order's row and hand its line rows to the list factory's `Save`. The list loops: it makes a row for each new line, finds the row of each existing one, removes the row of each removed one, and hands each line its row. Each line maps itself into the row it is handed (`OrderLine` in [SKILL.md](../SKILL.md#one-class-a-child-and-a-root)). The root flushes once.
 
@@ -166,8 +166,8 @@ internal void Fetch(IEnumerable<OrderLineRow> rows, [Service] IOrderLineFactory 
 }
 
 /// <summary>
-/// The cascade: makes, finds or removes each line's row and hands each live
-/// line its row through the line factory's Save.
+/// Saves the lines: makes, finds or removes each line's row and hands each
+/// live line its row through the line factory's Save.
 /// </summary>
 /// <remarks>
 /// Called by Order.Insert and Order.Update through IOrderLineListFactory.Save,
@@ -212,7 +212,7 @@ public void AddLine(IOrderLine line)
     Add((OrderLine)line);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Entities/OrderLine.cs#L286-L354' title='Snippet source file'>snippet source</a> | <a href='#snippet-collection-factory-basic' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Entities/OrderLine.cs#L287-L355' title='Snippet source file'>snippet source</a> | <a href='#snippet-collection-factory-basic' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Lifecycle hooks
@@ -229,7 +229,7 @@ public Task FactoryStartAsync(FactoryOperation factoryOperation)
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L110-L119' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-onstart' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L110-L119' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-onstart' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: operations-lifecycle-oncomplete -->
@@ -245,7 +245,7 @@ public Task FactoryCompleteAsync(FactoryOperation factoryOperation)
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L185-L195' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-oncomplete' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L185-L195' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-oncomplete' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 - `IFactoryOnStart` / `IFactoryOnStartAsync` - before the operation
@@ -268,7 +268,7 @@ public static async Task<IOrder> OpenDraft(
         ?? factory.Create(customerName);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L364-L373' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-class-execute' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L364-L373' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-class-execute' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 It calls a server-only `[Fetch]`, `internal` without `[Remote]`, which the client cannot reach:
@@ -290,7 +290,7 @@ internal async Task<bool> FetchDraft(
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L327-L341' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-order-fetchdraft' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L327-L341' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-order-fetchdraft' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The caller asks the factory, as for any operation:
@@ -307,7 +307,7 @@ order.AddLine(lineFactory.Create("Widget C", 12.50m, 2));
 // Save sends the whole order; keep what it returns.
 order = await orderFactory.Save(order);
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/OrderUsageTests.cs#L31-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-client-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/OrderUsageTests.cs#L31-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-client-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 - It is `public static` or `internal static`, named as the factory method will be (no underscore). `[Remote]` decides whether the client crosses: `[Remote] public static` crosses, `public static` runs on whichever tier resolves the factory, `internal static` without `[Remote]` is server-only. The three side by side: [SKILL.md](../SKILL.md#execute-obeys-remote).
@@ -353,7 +353,7 @@ internal async Task<bool> Fetch(Guid id, [Service] IOrderDbContext db)
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Entities/OrderLine.cs#L189-L203' title='Snippet source file'>snippet source</a> | <a href='#snippet-orderline-duality' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Entities/OrderLine.cs#L190-L204' title='Snippet source file'>snippet source</a> | <a href='#snippet-orderline-duality' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **CS0051** occurs when an `internal` type appears in a `public` method of a `public` class. On an `internal` class, C# caps its `public` methods at `internal`, so an `internal` factory interface can be a `[Service]` parameter there. If you hit CS0051, make the consuming class `internal`.

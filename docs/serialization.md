@@ -37,7 +37,7 @@ public OrderStatus Status { get; set; } = OrderStatus.Draft;
 public IOrderLineList Lines { get; set; } = null!;
 public Money Total => Lines?.CalculateTotal() ?? Money.Zero;
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L96-L102' title='Snippet source file'>snippet source</a> | <a href='#snippet-serialization-ordinal-versioning' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L96-L102' title='Snippet source file'>snippet source</a> | <a href='#snippet-serialization-ordinal-versioning' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Its array is `CustomerName, Id, IsDeleted, IsNew, Lines, Status`. `IsNew` and `IsDeleted` are declared further down the class. `Total` has no setter, so it is not written; the other side computes it.
@@ -98,10 +98,17 @@ services.AddLogging(logging => logging
     .AddFilter("Trace.DTZero", LogLevel.Warning)   // Trace: every request's (de)serialization
     .AddFilter("Design", LogLevel.Information));          // the generated class factories
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L132-L137' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-logging' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L132-L137' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-logging' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 To read the payloads themselves, switch both tiers to Named and use the browser's network tools.
+
+## When to Leave the Defaults Alone
+
+- **The format.** Stay on Ordinal unless you need to read payloads in a network trace. Named is larger, and both tiers must switch together.
+- **`[Factory]` on a value object.** Leave it off. A record crosses as plain data.
+- **Your own converters and transfer types.** A `[Factory]` type needs neither. The generator writes its reader and writer.
+- **Outside callers.** This wire format is not a contract. It changes whenever the model does. For callers you do not control, see [A Public API Over the Same Model](public-api.md).
 
 ## Next Steps
 

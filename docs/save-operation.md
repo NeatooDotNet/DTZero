@@ -2,7 +2,7 @@
 
 A class factory whose object implements `IFactorySaveMeta` gets one `Save` method in place of its write methods. The object says what it is (new, stored, or marked deleted) and Save calls the matching `[Insert]`, `[Update]` or `[Delete]`. The caller does not choose. Save is one use of the client/server seam that DTZero generates: the object crosses to the server with its state, and the write runs there.
 
-The code on this page comes from DTZero's compiled example set, `src/Design`, mostly its `Order` aggregate.
+The code on this page comes from DTZero's compiled example set, [`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design), mostly its `Order` aggregate.
 
 ## IFactorySaveMeta
 
@@ -14,7 +14,7 @@ The code on this page comes from DTZero's compiled example set, `src/Design`, mo
 public bool IsNew { get; set; } = true;
 public bool IsDeleted { get; set; }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Both are public `get; set;`. Both must cross the wire, so that the server's copy routes the same way the client's would, and a property with a private setter does not cross it. The object's own operations keep them right:
@@ -66,7 +66,7 @@ internal async Task Insert(
     Id = row.Id;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L270-L286' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L270-L286' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: operations-update -->
@@ -87,7 +87,7 @@ internal async Task Update(
     await db.SaveChangesAsync();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L288-L303' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-update' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L288-L303' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-update' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: operations-delete -->
@@ -105,10 +105,10 @@ internal async Task Delete([Service] IOrderDbContext db)
     await db.SaveChangesAsync();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L305-L317' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-delete' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L305-L317' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-delete' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
-### Cascading to Children
+### Saving the Children
 
 One Save on the root writes the whole aggregate, but nothing in the generator walks the graph. The root's Insert and Update call `IOrderLineListFactory.Save(Lines, row.Lines)`, and the list does the rest:
 - it makes a row for each new line;
@@ -135,7 +135,7 @@ order = (await orderFactory.Save(order))!;      // stored: Update
 order.MarkDeleted();
 order = (await orderFactory.Save(order))!;      // IsDeleted: Delete
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/SaveTests.cs#L31-L41' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/SaveTests.cs#L31-L41' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Save returns the object the server sent back, not the one the client passed in. Always reassign it. The server may have set an id, cleared `IsNew`, or removed deleted lines, and none of that reaches the original.
@@ -158,7 +158,7 @@ internal async Task Upsert([Service] ICustomerPreferencesStore store)
     IsNew = false;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L93-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert-update' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L93-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert-update' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 | Writes declared | Shape |
@@ -205,8 +205,14 @@ public async Task Save_InsertThenUpdate_WritesTheOneRow()
     local.Dispose();
 }
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/SaveTests.cs#L53-L74' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-testing' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/SaveTests.cs#L53-L74' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-testing' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
+
+## When to Leave Save Out
+
+- **A read model or a command.** A type with no writes has no `Save`, and does not implement `IFactorySaveMeta`.
+- **A child.** The client does not save a child. The root's `Save` reaches it, because factory methods call factory methods on the server.
+- **Work that is not "store this object's state".** Approving, cancelling or transferring is a verb. Put it on the object and then call `Save`, as `Order.Submit()` does, or make it an `[Execute]` when it spans more than one aggregate.
 
 ## Next Steps
 

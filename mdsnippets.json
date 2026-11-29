@@ -3,6 +3,7 @@
   "TocLevel": 2,
   "MaxWidth": 120,
   "LinkFormat": "GitHub",
+  "UrlPrefix": "https://github.com/NeatooDotNet/DTZero/blob/main",
   "TreatMissingAsWarning": true,
   "DocumentExtensions": [
     "md"

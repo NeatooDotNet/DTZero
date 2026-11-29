@@ -27,9 +27,19 @@ By shape, measured against a publish-trimmed assembly in DTZero's trimming gate:
 | Class factory operations, sync and `async` | Yes |
 | Class-level `[Remote, Execute]` | Yes |
 | Class-level bare `[Execute]` | `public static` no, by design; `internal static` yes |
-| Interface factory | Not established. No leak has been observed, but the implementation is reached through interfaces, so a client-side check reads "absent" whether or not the body survives |
+| Interface factory | The implementation is removed when every reference to it sits behind the `IsServerRuntime` fold, as in a registration method that returns first when the switch is `false`. Registered in a block both tiers run, it ships. Measured in one production application by decompiling the linked assembly; a byte search for the type name proves nothing, because the name is a suffix of its interface's name |
 
 The registrar attribute that keeps factory registration alive under trimming preserves every method on the type it names, so the generator points it at a single-method forwarding holder rather than at the class or the factory. A guarded `async` operation is emitted as a non-async wrapper that carries the guard and forwards to a private async core, because the trimmer does not remove a guard's dead branch from inside an `async` state machine. The guard therefore throws synchronously from the factory entry point, not as a faulted `Task`.
+
+## What it costs
+
+Trimming is the part of DTZero that asks the most of an application. Say so when recommending it.
+
+- **Configuration.** In one production Blazor WebAssembly application on v1.9.0, the client's trimmer configuration ran to about 200 lines with 63 preserve entries, most of them for serialization.
+- **Faults that appear late.** A development build is not trimmed, so a trimming fault appears only in a published build. Publish a trimmed build early and exercise it in CI.
+- **A stale publish can ship.** `dotnet clean` does not clear `obj/{Configuration}/{tfm}/webcil/publish/` or `linked/`. Delete `obj` before a release publish.
+
+Leave it out for a client that is not published trimmed, such as a typical desktop application, and keep the switch at its default while developing. The less the domain assembly holds that is server-only, the less there is to trim: keep the implementations of server-only services, and their packages, in a server project.
 
 ## Prerequisite: a direct package reference
 
@@ -110,7 +120,7 @@ public record ShippingAddress(string Street, string City, string PostalCode);
 /// </summary>
 public record OrderShippedEvent(Guid OrderId, ShippingAddress Address) : FactoryEventBase;
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L164-L174' title='Snippet source file'>snippet source</a> | <a href='#snippet-trimming-event-nested-record' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L164-L174' title='Snippet source file'>snippet source</a> | <a href='#snippet-trimming-event-nested-record' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **What the walk does not reach,** and so needs explicit preservation:
@@ -145,7 +155,7 @@ Put the same annotation on the wrapper's `T`, or close the generic at the bounda
 public bool IsNew { get; set; } = true;
 public bool IsDeleted { get; set; }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L121-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-save-ifactorysavemeta' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Nothing else is needed. A `partial`, non-nested class whose constructors take no services gets a generated ordinal converter, whose reads and writes keep the accessors. Any other class factory - a constructor that takes services, no `partial`, nested - gets `DtoConstructorRegistry.PreserveProperties<T>()` from its registrar, which keeps its public properties and fields and nothing else, so its `[Remote]` bodies still trim. A private setter does not work: the ordinal format skips a property whose setter the converter cannot call, trimmed or not.

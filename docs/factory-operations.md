@@ -2,7 +2,7 @@
 
 An operation attribute tells the generator what a method is for: creating an object, loading one, writing one, or a command. The generator builds the factory that calls it, injects the `[Service]` parameters the method declares, and, for a `[Remote]` operation called from a client, carries the call to the server and the result back.
 
-If you're new to DTZero, start with [Getting Started](getting-started.md). This page is the reference for the six operations. The code comes from DTZero's compiled example set, `src/Design`, mostly its `Order` aggregate.
+If you're new to DTZero, start with [Getting Started](getting-started.md). This page is the reference for the six operations. The code comes from DTZero's compiled example set, [`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design), mostly its `Order` aggregate.
 
 ## Overview
 
@@ -53,7 +53,7 @@ public void Create(
     IsNew = true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L235-L249' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-method' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L235-L249' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-method' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### A Create Constructor
@@ -69,7 +69,7 @@ public CustomerPreferences()
     DeliveryWindow = "Any";
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L57-L63' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-constructor' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L57-L63' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-constructor' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Be aware that this constructor is also the one every other path uses to build the object. A Fetch, and a deserialization on either tier, both run it before they fill the properties. Keep it to defaults the next step may overwrite, and put anything with a side effect (a lookup, a counter, an event) in a Create method. The constructor takes no arguments: a type whose only constructor requires arguments loses its ordinal serializer, and DI could not build the object to fetch it.
@@ -104,7 +104,7 @@ internal async Task<bool> Fetch(
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L251-L268' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-fetch-instance' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L251-L268' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-fetch-instance' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Not found is `false`.** Fetch runs on the instance, so it cannot return `null` itself. Returning `false` tells the factory to discard the instance and return `null`, and the generated signature is nullable (`Task<IOrder?>`). This is the one operation that handles "not there" cleanly. Use it for a missing row, not for a business filter.
@@ -120,7 +120,7 @@ Callers don't invoke these: they call `factory.Save(order)`, and the factory run
 
 Keep what `Save` returns: `order = await factory.Save(order)`. See [Save Operation](save-operation.md).
 
-Each write handles only its own object's row. An aggregate's children are written by the cascade: the root hands its row's child collection to the list factory's `Save`, and the list makes, finds or removes each child's row and hands each child its own (see [Collection Factories](#collection-factories)). The root flushes once.
+Each write handles only its own object's row. An aggregate's children are written by factory methods calling factory methods: the root hands its row's child collection to the list factory's `Save`, and the list makes, finds or removes each child's row and hands each child its own (see [Collection Factories](#collection-factories)). The root flushes once.
 
 ### Insert
 
@@ -143,7 +143,7 @@ internal async Task Insert(
     Id = row.Id;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L270-L286' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L270-L286' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### Update
@@ -166,7 +166,7 @@ internal async Task Update(
     await db.SaveChangesAsync();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L288-L303' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-update' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L288-L303' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-update' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A row missing under a loaded object is a failure, so Update throws.
@@ -188,7 +188,7 @@ internal async Task Delete([Service] IOrderDbContext db)
     await db.SaveChangesAsync();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L305-L317' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-delete' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L305-L317' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-delete' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Deleting the order removes its row, and its line rows go with it, as a database's cascade delete would. A line removed while the order is still kept is a different case: the list's Save removes that line's row during the next Update.
@@ -207,7 +207,7 @@ internal async Task Upsert([Service] ICustomerPreferencesStore store)
     IsNew = false;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L93-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert-update' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L93-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert-update' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The factory's save method is named `Save` plus your method's name. If the name starts with the group's highest-ranked operation (Delete, then Update, then Insert), that word is dropped. Here the group ranks Update highest and `Upsert` does not start with it, so the method is **`SaveUpsert`**. A combined method named `Update` would give `Save`, but one named `Insert` or `InsertOrUpdate` keeps its whole name: `SaveInsert`, `SaveInsertOrUpdate`. With no `[Delete]`, marking the object deleted makes the save throw.
@@ -253,7 +253,7 @@ private static async Task<SubmitOutcome> _SubmitOrder(
     return SubmitOutcome.Submitted;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/OrderCommands.cs#L60-L77' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/OrderCommands.cs#L60-L77' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The client resolves the delegate and calls it: `var outcome = await submitOrder(orderId)`. A missing order is reported in the result. The command reads the order's `CanSubmit` verdict before calling `Submit`, which throws only when the caller ignored that verdict.
@@ -277,7 +277,7 @@ private static async Task _CancelOrder(int orderId, [Service] IOrderFactory orde
     await orderFactory.Save(order);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/OrderCommands.cs#L82-L94' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute-command' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/OrderCommands.cs#L82-L94' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-execute-command' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Over HTTP, that exception reaches the caller as `HttpRequestException`: the server answers 500, and the exception's type does not cross. See [ASP.NET Core Integration — When a Call Fails](aspnetcore-integration.md#when-a-call-fails).
@@ -300,7 +300,7 @@ public static async Task<IOrder> OpenDraft(
         ?? factory.Create(customerName);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L364-L373' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-class-execute' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L364-L373' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-class-execute' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `FetchDraft` is a plain `internal` `[Fetch]` with no `[Remote]`, so only the server calls it. The client calls `orderFactory.OpenDraft(customerName)` and gets the stored draft or a new, unsaved one, in one round trip. Don't put that choice in a Create that looks for an existing object, or in a Fetch that makes one: either hides which one the caller got.
@@ -313,7 +313,7 @@ Work that must not join the caller's transaction (email, webhooks, an external a
 
 ## Collection Factories
 
-A `[Factory]` list class is how an aggregate's children are created, loaded and saved. The list's `[Update]` is the cascade, and it is how a child removed on the client reaches the server: the list keeps the removed child, flagged deleted, until the next save removes its row. A plain `List<Child>` has none of that, so use one only for children that are never written.
+A `[Factory]` list class is how an aggregate's children are created, loaded and saved. The list's `[Update]` saves each child through the child's factory, and it is how a child removed on the client reaches the server: the list keeps the removed child, flagged deleted, until the next save removes its row. A plain `List<Child>` has none of that, so use one only for children that are never written.
 
 `OrderLineList`:
 
@@ -342,8 +342,8 @@ internal void Fetch(IEnumerable<OrderLineRow> rows, [Service] IOrderLineFactory 
 }
 
 /// <summary>
-/// The cascade: makes, finds or removes each line's row and hands each live
-/// line its row through the line factory's Save.
+/// Saves the lines: makes, finds or removes each line's row and hands each
+/// live line its row through the line factory's Save.
 /// </summary>
 /// <remarks>
 /// Called by Order.Insert and Order.Update through IOrderLineListFactory.Save,
@@ -388,7 +388,7 @@ public void AddLine(IOrderLine line)
     Add((OrderLine)line);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Entities/OrderLine.cs#L286-L354' title='Snippet source file'>snippet source</a> | <a href='#snippet-collection-factory-basic' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Entities/OrderLine.cs#L287-L355' title='Snippet source file'>snippet source</a> | <a href='#snippet-collection-factory-basic' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 - **The list's Create is public and local,** so a root created on the client creates its list there. Its other operations are `internal`: only the root's operations call them, on the server.
@@ -427,7 +427,7 @@ public Task FactoryStartAsync(FactoryOperation factoryOperation)
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L110-L119' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-onstart' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L110-L119' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-onstart' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### IFactoryOnComplete / IFactoryOnCompleteAsync
@@ -447,7 +447,7 @@ public Task FactoryCompleteAsync(FactoryOperation factoryOperation)
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L185-L195' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-oncomplete' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L185-L195' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-lifecycle-oncomplete' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### IFactoryOnCancelled / IFactoryOnCancelledAsync
@@ -490,7 +490,7 @@ internal async Task<bool> Fetch(
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/ReadModels/OrderSummary.cs#L88-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-cancellation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/ReadModels/OrderSummary.cs#L88-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-cancellation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Method Parameters
@@ -506,6 +506,16 @@ Declare an operation's parameters in this order: **value parameters, then `[Serv
 The generator does not check the order. A class operation still compiles with another order. An `[Execute]` does not: its generated call passes values, then services, then the token, so an out-of-order `[Execute]` fails inside the generated code ([#23](https://github.com/NeatooDotNet/DTZero/issues/23)).
 
 Default values on value parameters are not carried to the generated factory method, so every argument is passed.
+
+## When to Leave Each Out
+
+- **`[Create]`.** A type that is only ever loaded, such as a read model, has none.
+- **`[Fetch]`.** A type that is built and handed back but never stored, such as the result of a calculation, has none.
+- **`[Insert]`, `[Update]`, `[Delete]`.** A read model has none, and so has no `Save`. Declare only the writes the type has.
+- **`[Execute]`.** Leave it out when the work is one object's lifecycle. Then it is a Create, a Fetch or a write.
+- **`[Remote]`.** Leave it off every method that only the server calls: a child's operations, and anything a root's operation calls. Leave it off a Create that needs nothing from the server.
+- **A collection factory.** Children that are never written can sit in a plain `List<T>`.
+- **Lifecycle hooks.** Leave them out unless the same lines would otherwise open or close every operation on the type.
 
 ## Next Steps
 

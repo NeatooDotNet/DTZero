@@ -1,6 +1,6 @@
 # Service Injection
 
-You already know DI from ASP.NET Core: constructor injection for what a class always needs, and action injection for what one request needs. DTZero replaces the controller, so the second becomes factory-method injection. DTZero does not manage DI for you. It decides which container each service comes from, and you register each service in the containers that need it. The code comes from DTZero's compiled example set, `src/Design`.
+You already know DI from ASP.NET Core: constructor injection for what a class always needs, and action injection for what one request needs. DTZero replaces the controller, so the second becomes factory-method injection. DTZero does not manage DI for you. It decides which container each service comes from, and you register each service in the containers that need it. The code comes from DTZero's compiled example set, [`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design).
 
 ## The [Service] Attribute
 
@@ -24,7 +24,7 @@ internal async Task<bool> Fetch(string customerName, [Service] ICustomerPreferen
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L76-L91' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-basic' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/CustomerPreferences.cs#L76-L91' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-basic' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 When the client calls `Fetch("Ada")`:
@@ -58,7 +58,7 @@ public CtorInjectedEntity(ITenantTokenService tokens)
 // Read on whichever tier holds the instance: the client's service after the round trip
 public string TokenFromContext => _tokens.Token;
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/CtorInjectionExample.cs#L130-L138' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-constructor' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/CtorInjectionExample.cs#L130-L138' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-constructor' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The entity has no parameterless constructor, so it is built through DI on both tiers. The server builds it with the server's `ITenantTokenService` for the Fetch. When the result reaches the client, the client's container builds it again with the client's service, and the deserializer fills its state. `TokenFromContext` then reads the client's token.
@@ -79,7 +79,7 @@ internal static async Task<TaxRate?> Fetch(string region, [Service] ITaxTable ta
     return rate is null ? null : new TaxRate(region, rate);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/ValueObjects/TaxRate.cs#L37-L44' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-server-only' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/ValueObjects/TaxRate.cs#L37-L44' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-server-only' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `[Remote]` sends the call to the server, where `ITaxTable` is registered. The client sends a region, a key, and the server decides what to read. A method that ran a query the client wrote would hand the client the server's data source.
@@ -125,7 +125,7 @@ private static async Task<string> _ReportProblem(
     return reference;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/SupportRequests.cs#L39-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-correlation-id' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/SupportRequests.cs#L39-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-correlation-id' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The generated `ReportProblem` delegate takes `(int orderId, string description, CancellationToken cancellationToken = default)`. Value parameters come first, then the `[Service]` parameters, then the `CancellationToken`, as [Factory Operations — Method Parameters](factory-operations.md#method-parameters) explains.
@@ -145,12 +145,13 @@ services.AddSingleton<ITaxTable, InMemoryTaxTable>();
 services.AddSingleton<ICustomerPreferencesStore, InMemoryCustomerPreferencesStore>();
 services.AddSingleton<ISupportLog, InMemorySupportLog>();
 services.AddSingleton<ICheckoutLedger, InMemoryCheckoutLedger>();
+services.AddSingleton<ILockableOrderStore, InMemoryLockableOrderStore>();
 services.AddScoped(_ => new TenantTokenService("server-token"));
 services.AddScoped<ITenantTokenService>(sp => sp.GetRequiredService<TenantTokenService>());
 
 services.RegisterMatchingName(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L197-L210' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-service-registration' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L198-L212' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-service-registration' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Each remote call is one HTTP request, and its services come from that request's scope. A scoped service is therefore shared within one call: by the factory method, the operations it calls through other factories, and its `Immediate` event handlers. `ICorrelationContext`, above, is scoped: the middleware writes the request's correlation ID into it, and `_ReportProblem` reads it in the same scope. A client usually has one long-lived scope, so scoped and singleton services behave alike there.
@@ -173,7 +174,7 @@ Domain code should not depend on ASP.NET Core. Design's authorization classes ta
 services.AddScoped<ICurrentUser>(sp =>
     new ClaimsUser(sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.User ?? new ClaimsPrincipal()));
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L109-L112' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-httpcontext' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L109-L112' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-httpcontext' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `IHttpContextAccessor` comes from `AddHttpContextAccessor()`, in the same registration (see [Authorization](authorization.md)). The client registers its own `ICurrentUser`, so code that takes it runs on either tier.
@@ -206,7 +207,7 @@ var recorder = new RecordingNotificationService();
 var (server, client, _) = DesignClientServerContainers.Scopes(
     configureServer: services => services.AddSingleton<INotificationService>(recorder));
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/StaticFactoryTests.cs#L95-L99' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-testing' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/StaticFactoryTests.cs#L95-L99' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-testing' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The recorder replaces the server's `INotificationService`, and the test asserts that the call arrived on the server.
@@ -234,7 +235,7 @@ ConfigureContainer(localCollection, DTZeroFactory.Logical, serializationOptions)
 clientCollection.AddScoped<ServerServiceProvider>();
 clientCollection.AddScoped<IMakeRemoteDelegateRequest, MakeSerializedServerStandinDelegateRequest>();
 ```
-<sup><a href='/src/Design/Design.Tests/TestInfrastructure/DesignClientServerContainers.cs#L245-L261' title='Snippet source file'>snippet source</a> | <a href='#snippet-clientserver-container-setup' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/TestInfrastructure/DesignClientServerContainers.cs#L245-L261' title='Snippet source file'>snippet source</a> | <a href='#snippet-clientserver-container-setup' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A test resolves its factories from the client scope, to exercise what a real client sends and receives:
@@ -249,7 +250,7 @@ IOrder? order = orderFactory.Create("Test_Customer");   // local: no server call
 order = await orderFactory.Save(order);                 // serialized to the server and back
 var fetched = await orderFactory.Fetch(order!.Id);      // serialized again
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/ClientServerTestingTests.cs#L27-L34' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-testing' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/ClientServerTestingTests.cs#L27-L34' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-testing' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 This approach is:
@@ -258,7 +259,13 @@ This approach is:
 3. **A serialization check:** every `[Remote]` call still goes through the serializer.
 4. **Isolated:** no external dependencies.
 
-The whole harness is `src/Design/Design.Tests/TestInfrastructure/DesignClientServerContainers.cs`.
+The whole harness is [`DesignClientServerContainers.cs`](https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/TestInfrastructure/DesignClientServerContainers.cs).
+
+## When to Leave [Service] Out
+
+- **A value the caller supplies** is an ordinary parameter. `[Service]` is only for what comes from DI.
+- **A service every instance needs, on both tiers,** goes in the constructor, and both tiers register it.
+- **A server-only service never goes in the constructor** of a type the client also builds. Take it as a `[Service]` parameter of the operation that runs on the server.
 
 ## Next Steps
 

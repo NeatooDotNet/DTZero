@@ -34,7 +34,7 @@ An event is a record inheriting `FactoryEventBase`:
 ```cs
 public record OrderCheckoutCompleted(int OrderId, decimal Total) : FactoryEventBase;
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventRelayPattern.cs#L71-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-event' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventRelayPattern.cs#L71-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-event' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Raise it inside the operation it belongs to. An event says something happened, so a write (`[Insert]`, `[Update]`, `[Delete]`) or a command (`[Execute]`) raises it; a `[Create]` builds a new object and nothing has happened yet:
@@ -65,7 +65,7 @@ internal async Task Insert([Service] IFactoryEvents factoryEvents, CancellationT
     IsNew = false;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventRelayPattern.cs#L147-L170' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-raise' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventRelayPattern.cs#L147-L170' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-raise' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `Raise<T>(T factoryEvent, RaiseOptions options = RaiseOptions.None, CancellationToken cancellationToken = default)`, where `T : FactoryEventBase`. Pass the operation's token through; handlers that declare a `CancellationToken` receive it.
@@ -89,7 +89,7 @@ public static partial class OrderNotifyHandlers
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L92-L106' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factoryeventhandler' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L92-L106' title='Snippet source file'>snippet source</a> | <a href='#snippet-attributes-factoryeventhandler' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The generator registers the class in `FactoryEventHandlerRegistry` and finds its handler method by signature:
@@ -162,7 +162,7 @@ public static partial class InvoiceSearchIndexRefresh
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventPhasesPattern.cs#L155-L208' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-phase-handlers' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventPhasesPattern.cs#L155-L208' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-phase-handlers' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 | Phase | Runs at | Sees | Exceptions |
@@ -211,7 +211,7 @@ public static partial class InvoiceFinalizer
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventPhasesPattern.cs#L234-L265' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-phase-drain' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventPhasesPattern.cs#L234-L265' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-phase-drain' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Only `AfterFlush` is drained by the consumer; `DrainAsync` throws `ArgumentOutOfRangeException` for another phase. The drain must run inside the operation: with no entry call active in the scope it drains nothing (9009), so a transaction helper that wraps the factory call from outside reaches none of the queued work. Compose the helper into the operation instead.
@@ -246,7 +246,7 @@ public static partial class StatementProjection
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventPhasesPattern.cs#L528-L540' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-coalesce' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventPhasesPattern.cs#L528-L540' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-coalesce' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 - **Identity is `Equals`:** the same registration, an `Equals`-equal event, the same `RaiseOptions`. A record with a reference-typed member (a `List<T>`, an entity) never compares equal, so coalescing silently does nothing for it; prefer value-only payloads.
@@ -293,7 +293,7 @@ public sealed class InMemoryAggregatorRelay : IFactoryEventRelay
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventRelayPattern.cs#L331-L354' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-relay' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventRelayPattern.cs#L331-L354' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-relay' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: events-relay-register -->
@@ -302,7 +302,7 @@ public sealed class InMemoryAggregatorRelay : IFactoryEventRelay
 // Consumer replaces the NoOp default by registering their own relay.
 services.AddSingleton<IFactoryEventRelay>(aggregator);
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/FactoryEventRelayTests.cs#L23-L26' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-relay-register' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/FactoryEventRelayTests.cs#L23-L26' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-relay-register' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `AddDTZero` registers a no-op default with `TryAddSingleton`, so the consumer's registration wins in either order. The consumer owns marshaling to the UI thread, the bridge to its aggregator, and fan-out by event type. A `Relay` exception is logged (3008) and never reaches the caller; a batch that cannot be deserialized is logged (3009) and not relayed.
@@ -321,7 +321,7 @@ internal async Task Update([Service] IFactoryEvents factoryEvents, CancellationT
     await factoryEvents.Raise(new OrderCheckoutCompleted(Id, Total), RaiseOptions.ServerOnly, cancellationToken);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventRelayPattern.cs#L182-L189' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-serveronly' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventRelayPattern.cs#L182-L189' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-serveronly' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Handlers run as usual; the event is left out of the relay batch. Use it for server-internal concerns the UI does not need.
@@ -334,7 +334,7 @@ Handlers run as usual; the event is left out of the relay batch. Use it for serv
 var events = client.ServiceProvider.GetRequiredService<IFactoryEvents>();
 await events.Raise(new ClientRaisedNotice(88));
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/FactoryEventRelayTests.cs#L131-L134' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-client-raise' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/FactoryEventRelayTests.cs#L131-L134' title='Snippet source file'>snippet source</a> | <a href='#snippet-events-client-raise' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 In Remote mode `IFactoryEvents` sends the event to the server as its own round trip; nothing dispatches on the client. Every handler runs there before the response is written, and the batch that comes back contains the caller's own event, plus anything its handlers raised - the only way the client's relay sees it. `ServerOnly` empties the batch. It is not fire-and-forget: `Raise` returns after every server handler, and a handler exception reaches the client.

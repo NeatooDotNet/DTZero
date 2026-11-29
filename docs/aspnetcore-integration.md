@@ -7,7 +7,7 @@ nav_order: 12
 
 `DTZero.AspNetCore` puts the server side of DTZero into an ASP.NET Core app. It registers the generated factories in server mode and maps one endpoint, `POST /api/dtzero`, that runs every `[Remote]` call a client makes. There are no controllers.
 
-The code on this page comes from DTZero's compiled example set, `src/Design`. Its server, `Design.Server`, hosts a Blazor WebAssembly client, and its tests run that server's real `Program` over HTTP.
+The code on this page comes from DTZero's compiled example set, [`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design). Its server, `Design.Server`, hosts a Blazor WebAssembly client, and its tests run that server's real `Program` over HTTP.
 
 ## Installation
 
@@ -42,11 +42,15 @@ app.UseAuthorization();
 // The DTZero endpoint: one route for every factory call, no controllers
 app.UseDTZero();
 
+// A public API for outside callers: hand-written endpoints over the same factories (PublicApi/)
+app.MapPublicOrderApi();
+app.MapPublicAuthorizedOrderApi();
+
 app.MapFallbackToFile("index.html");
 
 await app.RunAsync();
 ```
-<sup><a href='/src/Design/Design.Server/Program.cs#L61-L83' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `AddDesignServer()` holds the server's whole composition, so a test can build exactly what the server builds. Its DTZero line is:
@@ -56,7 +60,7 @@ await app.RunAsync();
 ```cs
 services.AddDTZeroAspNetCore(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L74-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-server-setup' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L74-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-server-setup' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Two calls do the work:
@@ -79,12 +83,13 @@ services.AddSingleton<ITaxTable, InMemoryTaxTable>();
 services.AddSingleton<ICustomerPreferencesStore, InMemoryCustomerPreferencesStore>();
 services.AddSingleton<ISupportLog, InMemorySupportLog>();
 services.AddSingleton<ICheckoutLedger, InMemoryCheckoutLedger>();
+services.AddSingleton<ILockableOrderStore, InMemoryLockableOrderStore>();
 services.AddScoped(_ => new TenantTokenService("server-token"));
 services.AddScoped<ITenantTokenService>(sp => sp.GetRequiredService<TenantTokenService>());
 
 services.RegisterMatchingName(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L197-L210' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-service-registration' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L198-L212' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-service-registration' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `RegisterMatchingName` registers each `IName` → `Name` pair in the assemblies you pass, **transient**, with `TryAdd`. It also registers each matched concrete type by itself. Three things follow:
@@ -182,7 +187,7 @@ public async Task Save()
     }
 }
 ```
-<sup><a href='/src/Design/Design.Tests/Http/ClientErrorHandlingTests.cs#L96-L122' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-error-handling' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/Http/ClientErrorHandlingTests.cs#L96-L122' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-error-handling' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Cancellation
@@ -216,7 +221,7 @@ internal async Task<bool> Fetch(
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/ReadModels/OrderSummary.cs#L88-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-cancellation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/ReadModels/OrderSummary.cs#L88-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-cancellation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Every generated factory method takes an optional `CancellationToken`, so the client passes one in the same call: `await summaryFactory.Fetch(orderId, cancellationToken)`. Cancelling it ends the client's HTTP call and cancels the server's token.
@@ -243,7 +248,7 @@ private static async Task<string> _ReportProblem(
     return reference;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/SupportRequests.cs#L39-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-correlation-id' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/SupportRequests.cs#L39-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-correlation-id' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Logging
@@ -267,7 +272,7 @@ services.AddLogging(logging => logging
     .AddFilter("Trace.DTZero", LogLevel.Warning)   // Trace: every request's (de)serialization
     .AddFilter("Design", LogLevel.Information));          // the generated class factories
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L132-L137' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-logging' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L132-L137' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-logging' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Authorization
@@ -292,10 +297,10 @@ IOrder? order = orderFactory.Create("Test_Customer");   // local: no server call
 order = await orderFactory.Save(order);                 // serialized to the server and back
 var fetched = await orderFactory.Fetch(order!.Id);      // serialized again
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/ClientServerTestingTests.cs#L27-L34' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-testing' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/ClientServerTestingTests.cs#L27-L34' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-testing' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
-That round trip has no HTTP, so no middleware runs and there are no status codes or headers. Design.Tests covers those by hosting Design.Server's real `Program` with `WebApplicationFactory` (`Design.Tests/Http`), and by pointing a Remote-mode client's keyed `HttpClient` at it.
+That round trip has no HTTP, so no middleware runs and there are no status codes or headers. Design.Tests covers those by hosting Design.Server's real `Program` with `WebApplicationFactory` ([`Design.Tests/Http`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design/Design.Tests/Http)), and by pointing a Remote-mode client's keyed `HttpClient` at it.
 
 ## Summary
 
@@ -304,6 +309,13 @@ That round trip has no HTTP, so no middleware runs and there are no status codes
 | `AddDTZeroAspNetCore(assemblies)` | Register the generated factories in server mode, with the serializer, `IAspAuthorize` and the request handler |
 | `AddDTZeroAspNetCore(options, assemblies)` | The same, with a serialization format the client must match |
 | `UseDTZero()` | Map `POST /api/dtzero`, with correlation, format header and cancellation |
+
+## When to Leave It Out
+
+- **An application with no remote client.** A test, a console tool or any single process registers Logical mode with `AddDTZero` and needs no `DTZero.AspNetCore`. See [Factory Modes](factory-modes.md).
+- **As a public API.** `/api/dtzero` is for the client that ships with the server. Outside callers get endpoints you design: [A Public API Over the Same Model](public-api.md).
+
+It does not take over the application. Controllers and minimal API endpoints of your own run beside it.
 
 ## Next Steps
 

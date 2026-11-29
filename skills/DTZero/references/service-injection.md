@@ -15,7 +15,7 @@ public CtorInjectedEntity(ITenantTokenService tokens)
 // Read on whichever tier holds the instance: the client's service after the round trip
 public string TokenFromContext => _tokens.Token;
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/CtorInjectionExample.cs#L130-L138' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-constructor' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/CtorInjectionExample.cs#L130-L138' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-constructor' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Take a service in the constructor only when it is registered on both tiers, because the client builds the object too. A context's generated factories are the common case: the checkout context in [SKILL.md](../SKILL.md#which-factory-shape) takes `IOrderFactory` and `IOrderLineFactory` so its verbs work on the client.
@@ -44,7 +44,7 @@ internal static async Task<TaxRate?> Fetch(string region, [Service] ITaxTable ta
     return rate is null ? null : new TaxRate(region, rate);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/ValueObjects/TaxRate.cs#L37-L44' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-server-only' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/ValueObjects/TaxRate.cs#L37-L44' title='Snippet source file'>snippet source</a> | <a href='#snippet-service-injection-server-only' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 On a `public` local method the service is the calling tier's. `Order.Create` takes the line-list factory, which exists on the client:
@@ -66,7 +66,7 @@ public void Create(
     IsNew = true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L235-L249' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-method' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L235-L249' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-method' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A server-only service belongs only on a method that runs on the server: one that is `[Remote]` or `internal`. Repositories, the database context, email and payment gateways are `[Service]` parameters there.
@@ -136,7 +136,7 @@ internal void Update(OrderLineRow row)
     MapTo(row);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Entities/OrderLine.cs#L145-L187' title='Snippet source file'>snippet source</a> | <a href='#snippet-orderline-child' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Entities/OrderLine.cs#L146-L188' title='Snippet source file'>snippet source</a> | <a href='#snippet-orderline-child' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `[Remote]` marks where the client's call crosses. On a child operation it costs no extra round trip - once on the server, `[Remote]` does nothing different - but it is wrong: it promotes the operation to `public` on the factory interface and gives the client its own way in to the child, around the root that should reach it. A child's `Create` is `public` and local, so the client builds the line and adds it to the order.
@@ -156,12 +156,13 @@ services.AddSingleton<ITaxTable, InMemoryTaxTable>();
 services.AddSingleton<ICustomerPreferencesStore, InMemoryCustomerPreferencesStore>();
 services.AddSingleton<ISupportLog, InMemorySupportLog>();
 services.AddSingleton<ICheckoutLedger, InMemoryCheckoutLedger>();
+services.AddSingleton<ILockableOrderStore, InMemoryLockableOrderStore>();
 services.AddScoped(_ => new TenantTokenService("server-token"));
 services.AddScoped<ITenantTokenService>(sp => sp.GetRequiredService<TenantTokenService>());
 
 services.RegisterMatchingName(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L197-L210' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-service-registration' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L198-L212' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-service-registration' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The client registers only what code running on the client resolves - a bare `[Execute]`'s services, a constructor's services - and nothing server-only:
@@ -171,7 +172,7 @@ The client registers only what code running on the client resolves - a bare `[Ex
 ```cs
 builder.Services.AddScoped<ITextScorer, TextScorer>();
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Program.cs#L84-L86' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-client-services' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Program.cs#L84-L86' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-client-services' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `RegisterMatchingName` registers each class for the interface named after it, in the same namespace. It registers concrete types DI may not be able to build, which fails `ValidateOnBuild` ([#21](https://github.com/NeatooDotNet/DTZero/issues/21)).
