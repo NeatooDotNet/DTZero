@@ -41,7 +41,7 @@ public interface IAuthorizedOrderAuth
     bool CanDelete();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/AuthorizedOrderAuth.cs#L68-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-interface' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/AuthorizedOrderAuth.cs#L68-L100' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-interface' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: authorization-implementation -->
@@ -58,7 +58,7 @@ public class AuthorizedOrderAuth(ICurrentUser user) : IAuthorizedOrderAuth
     public bool CanDelete() => user.IsInRole(OrderRoles.Manager);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/AuthorizedOrderAuth.cs#L122-L133' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-implementation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/AuthorizedOrderAuth.cs#L122-L133' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-implementation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `ICurrentUser` is the example's signed-in user (`IsAuthenticated`, `IsInRole`), injected by constructor and registered on both tiers, because the rules run wherever the operation runs. `OrderRoles` holds the role names.
@@ -70,7 +70,7 @@ public class AuthorizedOrderAuth(ICurrentUser user) : IAuthorizedOrderAuth
 [AuthorizeFactory<IAuthorizedOrderAuth>]
 internal partial class AuthorizedOrder : IAuthorizedOrder, IFactorySaveMeta, IFactoryOnCompleteAsync
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/AuthorizedOrder.cs#L99-L103' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-apply' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/AuthorizedOrder.cs#L99-L103' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-apply' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Generated authorization methods:**
@@ -92,7 +92,7 @@ An auth method receives the operation's parameters, matched **by type**, not by 
 [AuthorizeFactory(AuthorizeFactoryOperation.Fetch)]
 bool CanFetchOrder(Guid orderId);
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/ParamAuthOrderAuth.cs#L89-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-parameterized' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/ParamAuthOrderAuth.cs#L89-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-parameterized' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The generator produces `CanFetch(Guid)` on the factory interface. Give a parameterized auth method a specific scope (`Fetch`): a `Read`-scoped one with a `Guid` parameter would try to match `Create` too, which may take no `Guid`.
@@ -107,7 +107,7 @@ An auth method can receive the **target object** on write operations, for a chec
 [AuthorizeFactory(AuthorizeFactoryOperation.Write)]
 bool CanWrite(IParamAuthOrder target);
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/ParamAuthOrderAuth.cs#L131-L134' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-target' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/ParamAuthOrderAuth.cs#L131-L134' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-target' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **CanXxx generation with target parameters:** When Write auth has a target parameter, `CanInsert`/`CanUpdate`/`CanDelete` are **not generated** — the entity isn't available before the write operation. `CanSave` is the exception: two overloads are generated because the caller has the entity in hand when deciding whether to save. `CanSave()` (parameterless) runs only non-target Write auth methods (role checks). `CanSave(target)` runs ALL Write auth methods — both non-target and target-parameterized. `CanCreate`/`CanFetch` are still generated when Read auth is parameterless.
@@ -130,7 +130,7 @@ public abstract class AuthorizationBase(ICurrentUser user)
     public bool CanWrite() => User.IsInRole(OrderRoles.Sales);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/AuthorizationBase.cs#L41-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-base' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/AuthorizationBase.cs#L41-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-base' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Each type's auth class inherits the base and adds only its own checks:
@@ -144,7 +144,7 @@ public class QuoteAuth(ICurrentUser user) : AuthorizationBase(user)
     public bool CanDelete() => User.IsInRole(OrderRoles.Manager);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/QuoteAuth.cs#L26-L32' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-base-derived' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/QuoteAuth.cs#L26-L32' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-base-derived' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The factory names the derived class, because an interface cannot inherit checks from a class:
@@ -156,7 +156,7 @@ The factory names the derived class, because an interface cannot inherit checks 
 [AuthorizeFactory<QuoteAuth>]
 internal partial class Quote : IQuote, IFactorySaveMeta, IFactoryOnCompleteAsync
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Quote.cs#L36-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-base-apply' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Quote.cs#L36-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-base-apply' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Only the auth type the factory names is registered. What is inherited (since v2.0.1):
@@ -189,7 +189,7 @@ public class LockableOrderAuth(ILockableOrderStore store) : ILockableOrderAuth
         => await store.FindAsync(target.Id) is not { Status: LockableOrderStatus.Locked };
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/LockableOrderAuth.cs#L30-L45' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-stored-record' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/LockableOrderAuth.cs#L30-L45' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-stored-record' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The store is server-only, so the check is `[Remote] internal`, and `CanSave(target)` asks the server. On the server, trust the caller's identity, the store and the code. Everything on the object is a claim.
@@ -213,7 +213,7 @@ internal void Fetch(int id)
     IsNew = false;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/SecureOrder.cs#L102-L112' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-apply' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/SecureOrder.cs#L102-L112' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-apply' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Server configuration:**
@@ -226,7 +226,7 @@ services.AddAuthorization(options =>
     options.AddPolicy("RequireAuthenticated", policy => policy.RequireAuthenticatedUser()));
 services.AddHttpContextAccessor();
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L102-L107' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-config' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L102-L107' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-config' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The server also calls `app.UseAuthentication()` and `app.UseAuthorization()` before `app.UseDTZero()`, so the policy sees the signed-in user.
@@ -244,7 +244,7 @@ internal Task Insert()
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/SecureOrder.cs#L127-L135' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-roles' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/SecureOrder.cs#L127-L135' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-roles' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: authorization-policy-multiple -->
@@ -258,7 +258,7 @@ internal Task Update()
     return Task.CompletedTask;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/SecureOrder.cs#L158-L166' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-multiple' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/SecureOrder.cs#L158-L166' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-policy-multiple' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `[AspAuthorize]` needs `IAspAuthorize`, which `AddDTZeroAspNetCore` registers; an operation that carries it always runs its check on the server.
@@ -281,7 +281,7 @@ public sealed record PublicOrder(int Id, string Customer, string Status, decimal
         order.Total.Amount, order.Total.Currency, order.Lines.Count);
 }
 ```
-<sup><a href='/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L101-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-contract' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L101-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-contract' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The endpoints load through the factory, read the domain's own verdict, call its verb and save through the factory:
@@ -315,7 +315,7 @@ public static IEndpointRouteBuilder MapPublicOrderApi(this IEndpointRouteBuilder
     return app;
 }
 ```
-<sup><a href='/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L69-L95' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-endpoints' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L69-L95' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-endpoints' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 An authorized aggregate is under its rules here too. To server code a refused `Fetch` returns `null`, the same as "not found", so an endpoint that wants to answer 403 asks `CanFetch` first:
@@ -342,7 +342,7 @@ public static IEndpointRouteBuilder MapPublicAuthorizedOrderApi(this IEndpointRo
     return app;
 }
 ```
-<sup><a href='/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L134-L153' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-authorized' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L134-L153' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-authorized' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 In a server that hosts a Blazor WebAssembly client, leave route constraints such as `{id:int}` off these routes. A request that fails the constraint matches no endpoint and gets `index.html` with a 200.
@@ -369,7 +369,7 @@ private static async Task<string> _ReportProblem(
     return reference;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Services/SupportRequests.cs#L39-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-correlation-id' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Services/SupportRequests.cs#L39-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-correlation-id' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `ICorrelationContext` is automatically registered by `AddDTZero` and `AddDTZeroAspNetCore`. No manual DI registration is required.
@@ -425,7 +425,7 @@ internal void Update(OrderLineRow row)
     MapTo(row);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Entities/OrderLine.cs#L146-L188' title='Snippet source file'>snippet source</a> | <a href='#snippet-orderline-child' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Entities/OrderLine.cs#L146-L188' title='Snippet source file'>snippet source</a> | <a href='#snippet-orderline-child' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: orderline-duality -->
@@ -445,7 +445,7 @@ internal async Task<bool> Fetch(Guid id, [Service] IOrderDbContext db)
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Entities/OrderLine.cs#L190-L204' title='Snippet source file'>snippet source</a> | <a href='#snippet-orderline-duality' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Entities/OrderLine.cs#L190-L204' title='Snippet source file'>snippet source</a> | <a href='#snippet-orderline-duality' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Key insight:** [Remote] is about *how the method is called*, not *what the type is*.
@@ -472,7 +472,7 @@ public partial record TaxRate(string Region, Percentage Rate)
     }
 }
 ```
-<sup><a href='/src/Design/Design.Domain/ValueObjects/TaxRate.cs#L33-L46' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-value-object-factory' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/ValueObjects/TaxRate.cs#L33-L46' title='Snippet source file'>snippet source</a> | <a href='#snippet-skill-value-object-factory' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Note:** A positional record crosses the wire through its primary constructor, so it needs no setters.
@@ -499,7 +499,7 @@ public interface IOrder : IFactorySaveMeta
     void MarkDeleted();
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L37-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-order-interface' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L37-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-order-interface' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: operations-create-method -->
@@ -519,7 +519,7 @@ public void Create(
     IsNew = true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L235-L249' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-method' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L235-L249' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-create-method' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: readme-client-usage -->
@@ -534,7 +534,7 @@ order.AddLine(lineFactory.Create("Widget C", 12.50m, 2));
 // Save sends the whole order; keep what it returns.
 order = await orderFactory.Save(order);
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/OrderUsageTests.cs#L31-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-client-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/OrderUsageTests.cs#L31-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-client-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Note:** The client builds each line with `IOrderLineFactory.Create` and adds it through the root's `AddLine`. The list holds no factory of its own, so nothing has to survive the round trip.
@@ -614,7 +614,7 @@ public void AddLine(IOrderLine line)
     Add((OrderLine)line);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Entities/OrderLine.cs#L287-L355' title='Snippet source file'>snippet source</a> | <a href='#snippet-collection-factory-basic' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Entities/OrderLine.cs#L287-L355' title='Snippet source file'>snippet source</a> | <a href='#snippet-collection-factory-basic' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `OrderLineRow` is the example's stored row for one line, held in the order row's line collection. The list holds no factory: it takes `IOrderLineFactory` as a method parameter in each operation, so nothing has to survive the round trip.
@@ -635,7 +635,7 @@ IOrder? order = orderFactory.Create("Test_Customer");   // local: no server call
 order = await orderFactory.Save(order);                 // serialized to the server and back
 var fetched = await orderFactory.Fetch(order!.Id);      // serialized again
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/ClientServerTestingTests.cs#L27-L34' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-testing' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/ClientServerTestingTests.cs#L27-L34' title='Snippet source file'>snippet source</a> | <a href='#snippet-aspnetcore-testing' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Container types:**

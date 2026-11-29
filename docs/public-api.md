@@ -24,7 +24,7 @@ public sealed record PublicOrder(int Id, string Customer, string Status, decimal
         order.Total.Amount, order.Total.Currency, order.Lines.Count);
 }
 ```
-<sup><a href='/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L101-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-contract' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L101-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-contract' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Returning `IOrder` itself would tie outside callers to every change in the model, which is the coupling a public contract exists to prevent.
@@ -62,7 +62,7 @@ public static IEndpointRouteBuilder MapPublicOrderApi(this IEndpointRouteBuilder
     return app;
 }
 ```
-<sup><a href='/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L69-L95' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-endpoints' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L69-L95' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-endpoints' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The endpoint does not restate when an order can be submitted. It reads `CanSubmit`, the same property a screen reads, and calls `Submit()`, the same method a screen calls. If the rule changes, it changes in one place.
@@ -102,7 +102,7 @@ app.MapFallbackToFile("index.html");
 
 await app.RunAsync();
 ```
-<sup><a href='/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## Authorization comes with the factory
@@ -131,7 +131,7 @@ public static IEndpointRouteBuilder MapPublicAuthorizedOrderApi(this IEndpointRo
     return app;
 }
 ```
-<sup><a href='/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L134-L153' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-authorized' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L134-L153' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-authorized' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 To server code a refused `Fetch` returns `null`, the same as "not found". The endpoint asks `CanFetch` first so that it can answer 403. [Authorization](authorization.md) covers the rules themselves.

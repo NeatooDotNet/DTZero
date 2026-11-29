@@ -38,7 +38,7 @@ order.AddLine(lineFactory.Create("Widget C", 12.50m, 2));
 // Save sends the whole order; keep what it returns.
 order = await orderFactory.Save(order);
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/OrderUsageTests.cs#L31-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-client-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/OrderUsageTests.cs#L31-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-client-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The method behind a call that crosses is ordinary code on the domain class. `[Remote]` marks it as an entry point from the client, and each `[Service]` parameter is resolved on the server:
@@ -63,7 +63,7 @@ internal async Task<bool> Fetch(
     return true;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L251-L268' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-fetch-instance' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L251-L268' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-fetch-instance' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 There is no controller for this and no transfer type. The server maps one endpoint, `/api/dtzero`, and every factory call goes through it.
@@ -99,7 +99,7 @@ internal async Task Insert(
     Id = row.Id;
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/Order.cs#L270-L286' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/Order.cs#L270-L286' title='Snippet source file'>snippet source</a> | <a href='#snippet-operations-insert' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Each object reads and writes its own row and hands the rest to the next factory. In other designs this is the work a repository does for the whole aggregate; here no method has to know the whole graph. Loading works the same way in the other direction.
@@ -145,7 +145,7 @@ public static IEndpointRouteBuilder MapPublicOrderApi(this IEndpointRouteBuilder
     return app;
 }
 ```
-<sup><a href='/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L69-L95' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-endpoints' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L69-L95' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-endpoints' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: public-api-contract -->
@@ -158,7 +158,7 @@ public sealed record PublicOrder(int Id, string Customer, string Status, decimal
         order.Total.Amount, order.Total.Currency, order.Lines.Count);
 }
 ```
-<sup><a href='/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L101-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-contract' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/PublicApi/PublicOrderApi.cs#L101-L108' title='Snippet source file'>snippet source</a> | <a href='#snippet-public-api-contract' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The usual outcome otherwise is an application that can do everything, a public API that can do a few things, and the rules for those few things written twice.
@@ -183,7 +183,7 @@ public class AuthorizedOrderAuth(ICurrentUser user) : IAuthorizedOrderAuth
     public bool CanDelete() => user.IsInRole(OrderRoles.Manager);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/AuthorizedOrderAuth.cs#L122-L133' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-implementation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/AuthorizedOrderAuth.cs#L122-L133' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-implementation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: authorization-apply -->
@@ -193,7 +193,7 @@ public class AuthorizedOrderAuth(ICurrentUser user) : IAuthorizedOrderAuth
 [AuthorizeFactory<IAuthorizedOrderAuth>]
 internal partial class AuthorizedOrder : IAuthorizedOrder, IFactorySaveMeta, IFactoryOnCompleteAsync
 ```
-<sup><a href='/src/Design/Design.Domain/Aggregates/AuthorizedOrder.cs#L99-L103' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-apply' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/Aggregates/AuthorizedOrder.cs#L99-L103' title='Snippet source file'>snippet source</a> | <a href='#snippet-authorization-apply' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The server enforces these checks on every operation they cover. The client asks the same questions through generated `Can*` methods, so a screen can hide what the user may not do without a second copy of the rule. ASP.NET Core policies work too, through `[AspAuthorize]`. See [Authorization](docs/authorization.md).
@@ -245,7 +245,7 @@ dotnet add package DTZero
 ```cs
 services.AddDTZeroAspNetCore(typeof(IOrder).Assembly);
 ```
-<sup><a href='/src/Design/Design.Server/ServerServices.cs#L74-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-server-setup' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/ServerServices.cs#L74-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-readme-server-setup' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 In the example set that call sits in `AddDesignServer()`, beside the server-only services the factory methods take as `[Service]` parameters. `Program` calls it and adds the endpoint to the pipeline:
@@ -279,7 +279,7 @@ app.MapFallbackToFile("index.html");
 
 await app.RunAsync();
 ```
-<sup><a href='/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Server/Program.cs#L66-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-server-program' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 **Client (Blazor WebAssembly):**
@@ -295,7 +295,7 @@ builder.Services.AddKeyedScoped(
     DTZeroServices.HttpClientKey,
     (sp, key) => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 ```
-<sup><a href='/src/Design/Design.Client.Blazor/Program.cs#L65-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-client-program' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Client.Blazor/Program.cs#L65-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-getting-started-client-program' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 [Getting Started](docs/getting-started.md) has the complete walkthrough.
@@ -322,10 +322,10 @@ builder.Services.AddKeyedScoped(
 
 ## Examples
 
-The compiled, tested source of every sample on this page is `src/Design` (the Order domain). Complete applications are in `src/Examples/`:
+The compiled, tested source of every sample on this page is [`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design) (the Order domain). Complete applications are in [`src/Examples`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Examples):
 
-- **Person**: a simple Blazor WebAssembly application
-- **OrderEntry**: order entry with aggregate roots
+- **[Person](https://github.com/NeatooDotNet/DTZero/tree/main/src/Examples/Person)**: a simple Blazor WebAssembly application
+- **[OrderEntry](https://github.com/NeatooDotNet/DTZero/tree/main/src/Examples/OrderEntry)**: order entry with aggregate roots
 
 ## Supported frameworks
 

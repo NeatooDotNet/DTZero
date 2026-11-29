@@ -1,6 +1,6 @@
 # Interface Factory
 
-An interface factory is a domain service the client calls and the server runs. You declare the contract as a C# interface with `[Factory]` and implement it on the server. DTZero generates a proxy that serializes each call to the server. Clients inject the interface from DI and call it as usual. The code comes from DTZero's compiled example set, `src/Design`.
+An interface factory is a domain service the client calls and the server runs. You declare the contract as a C# interface with `[Factory]` and implement it on the server. DTZero generates a proxy that serializes each call to the server. Clients inject the interface from DI and call it as usual. The code comes from DTZero's compiled example set, [`src/Design`](https://github.com/NeatooDotNet/DTZero/tree/main/src/Design).
 
 Use it for a call that returns and is done: a search, a lookup, a calculation only the server can make. When the client holds an object and binds to it, use a [Class Factory](factory-operations.md). For a stateless command, use a [Static Factory](factory-operations.md#execute-operation). A repository is never an interface factory: persistence is a `[Service]` injected into server-side operations.
 
@@ -46,7 +46,7 @@ public interface IProductCatalog
     Task<ProductDetails?> GetDetailsAsync(string sku);
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L228-L259' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-contract' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L228-L259' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-contract' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The methods return a class (`ProductListing`) and a record (`ProductDetails`). Both are plain types with no `[Factory]`, serialized as the call's result.
@@ -92,7 +92,7 @@ public class ProductCatalog : IProductCatalog
         new() { Sku = product.Sku, Name = product.Name, UnitPrice = product.UnitPrice };
 }
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L291-L325' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-implementation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/AllPatterns.cs#L291-L325' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-implementation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### 3. Register the implementation on the server
@@ -112,7 +112,7 @@ var catalog = client.GetRequiredService<IProductCatalog>();
 // Act - call goes through proxy to server
 var result = await catalog.SearchAsync("Widget");
 ```
-<sup><a href='/src/Design/Design.Tests/FactoryTests/InterfaceFactoryTests.cs#L46-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Tests/FactoryTests/InterfaceFactoryTests.cs#L46-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-interface-factory-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## What the Generator Produces

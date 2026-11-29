@@ -377,7 +377,7 @@ public record ShippingAddress(string Street, string City, string PostalCode);
 /// </summary>
 public record OrderShippedEvent(Guid OrderId, ShippingAddress Address) : FactoryEventBase;
 ```
-<sup><a href='/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L164-L174' title='Snippet source file'>snippet source</a> | <a href='#snippet-trimming-event-nested-record' title='Start of snippet'>anchor</a></sup>
+<sup><a href='https://github.com/NeatooDotNet/DTZero/blob/main/src/Design/Design.Domain/FactoryPatterns/FactoryEventHandlerPattern.cs#L164-L174' title='Snippet source file'>snippet source</a> | <a href='#snippet-trimming-event-nested-record' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The `[FactoryEvent]` annotation on `FactoryEventBase` (inherited at runtime) remains what makes descendants discoverable by the `FactoryEventTypeRegistry` assembly scan. Its `[DynamicallyAccessedMembers]` annotation, however, does **not** preserve descendants' members under trimming — `DynamicallyAccessedMembers` does not flow from a base type to derived types in ILLink, which is exactly why the generator emission exists. (An earlier version of this page claimed the annotation alone made every descendant trimming-safe; a publish-trimmed repro proved that wrong for event records whose only reference is a generic subscription call site.)
